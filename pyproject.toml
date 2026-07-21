@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcg-deck-optimizer"
+version = "1.1.0"
+description = "Production-grade TCG/CCG deck building & metagame analysis engine."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "tcg-ccg-deck-building-optimization contributors" }]
+keywords = ["tcg", "ccg", "deckbuilding", "metagame", "mtg", "claude", "skill"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment :: Board Games",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "requests>=2.31.0",
+    "feedparser>=6.0.10",
+    "python-dateutil>=2.8.2",
+]
+
+[project.optional-dependencies]
+crawl = ["crawl4ai>=0.3.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+tcg-deck-optimizer = "tcg_deck_optimizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-org/tcg-ccg-deck-building-optimization"
+Repository = "https://github.com/your-org/tcg-ccg-deck-building-optimization"
+
+[tool.setuptools]
+packages = ["tcg_deck_optimizer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.setuptools.package-data]
+tcg_deck_optimizer = ["py.typed"]

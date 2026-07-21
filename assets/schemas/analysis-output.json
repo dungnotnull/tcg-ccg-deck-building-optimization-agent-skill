@@ -1,0 +1,232 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Analysis Results Output Schema",
+  "description": "Schema for analysis results output from sub-core-analysis",
+  "type": "object",
+  "required": ["archetype", "mana_curve", "consistency", "card_evaluation", "matchups", "mulligan"],
+  "properties": {
+    "archetype": {
+      "type": "object",
+      "required": ["classification", "confidence"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["aggro", "midrange", "control", "combo", "ramp", "unknown"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "avg_cmc": {"type": "number"},
+            "land_count": {"type": "integer"},
+            "spell_count": {"type": "integer"},
+            "creature_count": {"type": "integer"},
+            "noncreature_count": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "mana_curve": {
+      "type": "object",
+      "required": ["fit_score"],
+      "properties": {
+        "fit_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "curve_distribution": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-6]$": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "reference_curve": {
+          "type": "string",
+          "enum": ["aggro", "midrange", "control", "combo", "ramp"]
+        },
+        "dead_draw_risk": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "analysis": {
+          "type": "string"
+        }
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "required": ["score"],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "probabilities": {
+          "type": "object",
+          "properties": {
+            "p_at_least_one_key_card": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "p_land_drop_by_turn": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-9]$": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "p_spell_by_turn": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-9]$": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "draw_curve": {
+              "type": "object",
+              "patternProperties": {
+                "^[0-9]+$": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "card_evaluation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "vanilla_score", "synergy_score"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "vanilla_score": {
+            "type": "number"
+          },
+          "synergy_score": {
+            "type": "number"
+          },
+          "meta_value": {
+            "type": "number"
+          },
+          "composite_score": {
+            "type": "number"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "matchups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["archetype", "win_rate"],
+        "properties": {
+          "archetype": {
+            "type": "string",
+            "enum": ["aggro", "midrange", "control", "combo", "ramp"]
+          },
+          "win_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "sideboard": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["card", "target"],
+        "properties": {
+          "card": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "enum": ["aggro", "midrange", "control", "combo", "ramp"]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        }
+      }
+    },
+    "mulligan": {
+      "type": "object",
+      "required": ["decision"],
+      "properties": {
+        "keep_value": {
+          "type": "number"
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["keep", "mulligan"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hand_analysis": {
+          "type": "string"
+        }
+      }
+    },
+    "scenarios": {
+      "type": "object",
+      "properties": {
+        "best": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string"
+        },
+        "worst": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

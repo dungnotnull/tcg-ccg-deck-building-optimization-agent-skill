@@ -1,0 +1,215 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evidence Bundle Output Schema",
+  "description": "Schema for evidence bundle output from sub-evidence-collector",
+  "type": "object",
+  "required": ["current_data", "authoritative_docs", "data_quality"],
+  "properties": {
+    "current_data": {
+      "type": "object",
+      "required": ["card_pool", "ban_list"],
+      "properties": {
+        "card_pool": {
+          "type": "object",
+          "required": ["source", "date"],
+          " "properties": {
+            "source": {
+              "type": "string",
+              "format": "uri"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "card_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {"type": "string"},
+                  "id": {"type": "string"},
+                  "set": {"type": "string"},
+                  "cmc": {"type": "number"},
+                  "types": {"type": "array", "items": {"type": "string"}},
+                  "colors": {"type": "array", "items": {"type": "string"}}
+                }
+              }
+            }
+          }
+        },
+        "ban_list": {
+          "type": "object",
+          "required": ["source", "date", "cards"],
+          "properties": {
+            "source": {
+              "type": "string",
+              "format": "uri"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "format": {
+              "type": "string"
+            },
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "meta_share": {
+          "type": "object",
+          "required": ["source", "date", "archetypes"],
+          "properties": {
+            "source": {
+              "type": "string",
+              "format": "uri"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "sample_size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "archetypes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "share"],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "share": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "decklists": {
+          "type": "object",
+          "required": ["source", "date"],
+          "properties": {
+            "source": {
+              "type": "string",
+              "format": "uri"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "event": {
+              "type": "string"
+            },
+            "decks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "archetype", "cards"],
+                "properties": {
+                  "name": {"type": "string"},
+                  "archetype": {"type": "string"},
+                  "player": {"type": "string"},
+                  "finish": {"type": "integer"},
+                  "cards": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {"type": "string"},
+                        "quantity": {"type": "integer"}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "authoritative_docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "source", "tier"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "authors": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "year": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "Tier 1 - Systematic review / Meta-analysis / Official standard",
+              "Tier 2 - Peer-reviewed academic paper / RCT",
+              "Tier 3 - Industry report / Professional guideline",
+              "Tier 4 - News / Blog / Vendor material"
+            ]
+          },
+          "excerpts": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "recent_news": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "source", "date"],
+        "properties": {
+          "title": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "source": {"type": "string"},
+          "date": {"type": "string", "format": "date"},
+          "summary": {"type": "string"}
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "properties": {
+        "recency_assessment": {
+          "type": "string",
+          "enum": ["current", "recent", "outdated", "unknown"]
+        },
+        "coverage_assessment": {
+          "type": "string",
+          "enum": ["complete", "partial", "minimal", "unknown"]
+        },
+        "reliability_assessment": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unknown"]
+        }
+      }
+    }
+  }
+}

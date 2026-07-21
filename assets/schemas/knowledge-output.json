@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Knowledge Base Output Schema",
+  "description": "Schema for knowledge base query output from sub-knowledge-updater",
+  "type": "object",
+  "required": ["entries", "coverage_rating"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "tier", "relevance_score"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "authors": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1990,
+            "maximum": 2100
+          },
+          "source": {
+            "type": "string"
+          },
+          "doi": {
+            "type": "string",
+            "pattern": "^10\\..+"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "Tier 1 - Systematic review / Meta-analysis / Official standard",
+              "Tier 2 - Peer-reviewed academic paper / RCT",
+              "Tier 3 - Industry report / Professional guideline",
+              "Tier 4 - News / Blog / Vendor material"
+            ]
+          },
+          "relevance_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "excerpts": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "keywords": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "abstract": {
+            "type": "string"
+          },
+          "citation_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "coverage_rating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Overall coverage rating (0-1)"
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Identified knowledge gaps"
+      }
+    },
+    "quality_assessment": {
+      "type": "string",
+      "description": "Overall quality assessment of retrieved entries"
+    },
+    "total_entries": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total entries in knowledge base"
+    },
+    "relevant_entries": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of relevant entries found"
+    },
+    "tier_distribution": {
+      "type": "object",
+      "properties": {
+        "tier_1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tier_2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tier_3": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tier_4": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "recency_metrics": {
+      "type": "object",
+      "properties": {
+        "avg_age_years": {
+          "type": "number",
+          "minimum": 0
+        },
+        "most_recent_year": {
+          "type": "integer"
+        },
+        "oldest_year": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

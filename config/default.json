@@ -1,0 +1,126 @@
+{
+  "$schema": "config/schema.json",
+  "version": "1.1.0",
+  "system": {
+    "language": "en",
+    "log_level": "INFO",
+    "max_retries": 3,
+    "request_timeout": 30.0,
+    "enable_crawl": true,
+    "debug_mode": false,
+    "dry_run": false
+  },
+  "crawl": {
+    "domain": "Trading-Card Game Deck Building & Metagame Analysis",
+    "keywords": [
+      "TCG CCG deck building",
+      "mana curve hypergeometric",
+      "metagame matchup analysis",
+      "card evaluation synergy",
+      "mulligan sequencing",
+      "sideboard tech"
+    ],
+    "arxiv_categories": ["cs.AI", "cs.GT"],
+    "arxiv_base": "https://export.arxiv.org/api/query",
+    "semantic_scholar_base": "https://api.semanticscholar.org/graph/v1/paper/search",
+    "rss_feeds": [],
+    "authoritative_docs": [
+      "Proceedings of CHI PLAY (ACM)",
+      "IEEE Transactions on Games",
+      "Entertainment Computing - Elsevier",
+      "Artificial Intelligence (Elsevier)",
+      "Computers in Human Behavior - Elsevier",
+      "Simulation & Gaming - SAGE"
+    ],
+    "scoring_weights": {
+      "recency": 0.4,
+      "keyword_relevance": 0.4,
+      "citation_count": 0.2
+    },
+    "max_results_per_source": 10,
+    "max_new_entries_per_run": 20,
+    "request_timeout": 30.0,
+    "max_retries": 3,
+    "base_retry_delay": 2.0,
+    "user_agent": "tcg-ccg-deck-building-optimization/1.1.0"
+  },
+  "deck_building": {
+    "default_deck_size": 60,
+    "default_sideboard_size": 15,
+    "default_max_copies": 4,
+    "opening_hand_size": 7,
+    "reference_curves": {
+      "aggro": {
+        "1": 0.34, "2": 0.3, "3": 0.2, "4": 0.1, "5": 0.04, "6": 0.02
+      },
+      "midrange": {
+        "1": 0.18, "2": 0.24, "3": 0.26, "4": 0.18, "5": 0.09, "6": 0.05
+      },
+      "control": {
+        "1": 0.1, "2": 0.16, "3": 0.2, "4": 0.22, "5": 0.18, "6": 0.14
+      },
+      "ramp": {
+        "1": 0.14, "2": 0.16, "3": 0.18, "4": 0.2, "5": 0.16, "6": 0.16
+      },
+      "combo": {
+        "1": 0.2, "2": 0.22, "3": 0.2, "4": 0.18, "5": 0.12, "6": 0.08
+      }
+    },
+    "vanilla_baseline": {
+      "0": 1.0, "1": 2.0, "2": 3.0, "3": 4.5, "4": 6.0, "5": 7.5, "6": 9.0, "7": 10.5, "8": 12.0
+    },
+    "matchup_priors": {
+      "aggro": {
+        "aggro": 0.5, "midrange": 0.46, "control": 0.58, "combo": 0.55, "ramp": 0.6
+      },
+      "midrange": {
+        "aggro": 0.54, "midrange": 0.5, "control": 0.52, "combo": 0.48, "ramp": 0.55
+      },
+      "control": {
+        "aggro": 0.42, "midrange": 0.48, "control": 0.5, "combo": 0.4, "ramp": 0.6
+      },
+      "combo": {
+        "aggro": 0.45, "midrange": 0.52, "control": 0.6, "combo": 0.5, "ramp": 0.65
+      },
+      "ramp": {
+        "aggro": 0.4, "midrange": 0.45, "control": 0.4, "combo": 0.35, "ramp": 0.5
+      }
+    }
+  },
+  "analysis": {
+    "min_sources_required": 3,
+    "min_academic_sources": 1,
+    "min_coverage_rating": 0.6,
+    "min_consistency_score": 0.7,
+    "min_curve_fit_score": 0.6,
+    "include_markdown": true,
+    "include_json": true,
+    "include_debug_info": false,
+    "supported_languages": ["en", "vi"],
+    "default_language": "en"
+  },
+  "knowledge_base": {
+    "tier_labels": {
+      "1": "Tier 1 - Systematic review / Meta-analysis / Official standard",
+      "2": "Tier 2 - Peer-reviewed academic paper / RCT",
+      "3": "Tier 3 - Industry report / Professional guideline",
+      "4": "Tier 4 - News / Blog / Vendor material"
+    },
+    "min_coverage_for_full_analysis": 0.7,
+    "max_entries_to_return": 10,
+    "relevance_threshold": 5.0
+  },
+  "llm": {
+    "model_name": "claude-3-5-sonnet-20241022",
+    "max_tokens": 4096,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": 40,
+    "max_context_tokens": 100000,
+    "context_buffer_tokens": 10000,
+    "max_history_messages": 50,
+    "enable_context_compression": true,
+    "enable_response_compression": true,
+    "compression_ratio": 0.3
+  }
+}

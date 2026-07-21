@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Requirements Contract Output Schema",
+  "description": "Schema for requirements contract output from sub-gather-requirements",
+  "type": "object",
+  "required": ["object", "scope", "timeframe", "available_inputs", "target_audience", "language", "analysis_type", "constraints"],
+  "properties": {
+    "object": {
+      "type": "string",
+      "minLength": 5,
+      "description": "Object of analysis (game/format/deck)"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Analysis boundaries and focus"
+    },
+    "timeframe": {
+      "type": "string",
+      "description": "Analysis window (e.g., 'current meta', 'last 30 days')"
+    },
+    "available_inputs": {
+      "type": "object",
+      "properties": {
+        "card_pool": {
+          "type": "string",
+          "enum": ["available", "partial", "unavailable"]
+        },
+        "field_data": {
+          "type": "string",
+          "enum": ["available", "partial", "unavailable"]
+        },
+        "historical_performance": {
+          "type": "string",
+          "enum": ["available", "unavailable"]
+        }
+      }
+    },
+    "target_audience": {
+      "type": "object",
+      "properties": {
+        "skill_level": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced", "professional"]
+        },
+        "use_case": {
+          "type": "string",
+          "enum": ["tournament_prep", "deck_tuning", "learning", "content_creation"]
+        },
+        "output_preference": {
+          "type": "string",
+          "enum": ["detailed", "concise", "summary_only"]
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "vi"],
+      "description": "Output language"
+    },
+    "analysis_type": {
+      "type": "string",
+      "enum": ["build", "analyze", "evaluate", "compare"]
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "deck_size": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 200
+        },
+        "sideboard_size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "max_copies": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "land_budget": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "banned_cards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tcg-ccg-deck-building-optimization Configuration Schema",
+  "description": "Configuration schema for TCG/CCG Deck Building Optimization skill",
+  "type": "object",
+  "required": ["version", "system", "crawl", "deck_building", "analysis"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Configuration version (semantic versioning)"
+    },
+    "system": {
+      "type": "object",
+      "description": "System-wide configuration",
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["en", "vi"],
+          "description": "Default language for outputs"
+        },
+        "log_level": {
+          "type": "string",
+          "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
+          "description": "Logging level"
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Maximum retry attempts for network requests"
+        },
+        "request_timeout": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 300.0,
+          "description": "Request timeout in seconds"
+        },
+        "enable_crawl": {
+          "type": "boolean",
+          "description": "Enable knowledge crawl pipeline"
+        },
+        "debug_mode": {
+          "type": "boolean",
+          "description": "Enable debug mode with verbose logging"
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Run in dry-run mode without making changes"
+        }
+      }
+    },
+    "crawl": {
+      "type": "object",
+      "description": "Knowledge crawl pipeline configuration",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Domain name for crawling"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {"type": "string"},
+          "minItems": 1,
+          "description": "Keywords for relevance scoring"
+        },
+        "arxiv_categories": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "ArXiv categories to crawl"
+        },
+        "arxiv_base": {
+          "type": "string",
+          "format": "uri",
+          "description": "ArXiv API base URL"
+        },
+        "semantic_scholar_base": {
+          "type": "string",
+          "format": "uri",
+          "description": "Semantic Scholar API base URL"
+        },
+        "rss_feeds": {
+          "type": "array",
+          "items": {"type": "string", "format": "uri"},
+          "description": "RSS feed URLs to crawl"
+        },
+        "authoritative_docs": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Authoritative document sources"
+        },
+        "scoring_weights": {
+          "type": "object",
+          "properties": {
+            "recency": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "keyword_relevance": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "citation_count": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+          },
+          "additionalProperties": false
+        },
+        "max_results_per_source": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum results per source"
+        },
+        "max_new_entries_per_run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum new entries per crawl run"
+        },
+        "request_timeout": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 300.0,
+          "description": "Crawl request timeout in seconds"
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Maximum crawl retry attempts"
+        },
+        "base_retry_delay": {
+          "type": "number",
+          "minimum": 0.1,
+          "description": "Base retry delay in seconds"
+        },
+        "user_agent": {
+          "type": "string",
+          "description": "User agent string for crawl requests"
+        }
+      }
+    },
+    "deck_building": {
+      "type": "object",
+      "description": "Deck building configuration",
+      "properties": {
+        "default_deck_size": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 200,
+          "description": "Default deck size"
+        },
+        "default_sideboard_size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Default sideboard size"
+        },
+        "default_max_copies": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Default maximum copies per card"
+        },
+        "opening_hand_size": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 10,
+          "description": "Opening hand size"
+        },
+        "reference_curves": {
+          "type": "object",
+          "patternProperties": {
+            "^(aggro|midrange|control|ramp|combo)$": {
+              "type": "object",
+              "patternProperties": {
+                "^[1-6]$": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                }
+              }
+            }
+          }
+        },
+        "vanilla_baseline": {
+          "type": "object",
+          "patternProperties": {
+            "^\\d+$": {"type": "number", "minimum": 0.0}
+          }
+        },
+        "matchup_priors": {
+          "type": "object",
+          "patternProperties": {
+            "^(aggro|midrange|control|ramp|combo)$": {
+              "type": "object",
+              "patternProperties": {
+                "^(aggro|midrange|control|ramp|combo)$": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "description": "Analysis configuration",
+      "properties": {
+        "min_sources_required": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Minimum sources required for analysis"
+        },
+        "min_academic_sources": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Minimum academic sources required"
+        },
+        "min_coverage_rating": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Minimum knowledge base coverage rating"
+        },
+        "min_consistency_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Minimum deck consistency score"
+        },
+        "min_curve_fit_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Minimum mana curve fit score"
+        },
+        "include_markdown": {
+          "type": "boolean",
+          "description": "Include markdown output"
+        },
+        "include_json": {
+          "type": "boolean",
+          "description": "Include JSON output"
+        },
+        "include_debug_info": {
+          "type": "boolean",
+          "description": "Include debug information"
+        },
+        "supported_languages": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Supported output languages"
+        },
+        "default_language": {
+          "type": "string",
+          "description": "Default output language"
+        }
+      }
+    },
+    "knowledge_base": {
+      "type": "object",
+      "description": "Knowledge base configuration",
+      "properties": {
+        "tier_labels": {
+          "type": "object",
+          "patternProperties": {
+            "^[1-4]$": {"type": "string"}
+          }
+        },
+        "min_coverage_for_full_analysis": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Minimum coverage for full analysis"
+        },
+        "max_entries_to_return": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum knowledge base entries to return"
+        },
+        "relevance_threshold": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "description": "Minimum relevance score threshold"
+        }
+      }
+    },
+    "llm": {
+      "type": "object",
+      "description": "LLM configuration",
+      "properties": {
+        "model_name": {
+          "type": "string",
+          "description": "LLM model name"
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 8192,
+          "description": "Maximum tokens per response"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "LLM temperature"
+        },
+        "top_p": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "LLM top-p sampling"
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "LLM top-k sampling"
+        },
+        "max_context_tokens": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 200000,
+          "description": "Maximum context window tokens"
+        },
+        "context_buffer_tokens": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 50000,
+          "description": "Context buffer tokens"
+        },
+        "max_history_messages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum history messages"
+        },
+        "enable_context_compression": {
+          "type": "boolean",
+          "description": "Enable context compression"
+        },
+        "enable_response_compression": {
+          "type": "boolean",
+          "description": "Enable response compression"
+        },
+        "compression_ratio": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 0.9,
+          "description": "Compression ratio"
+        }
+      }
+    }
+  }
+}

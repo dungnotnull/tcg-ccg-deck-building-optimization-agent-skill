@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Skill Registration Schema",
+  "description": "Schema for skill registration in tcg-ccg-deck-building-optimization",
+  "type": "object",
+  "required": ["version", "skills"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "version", "description", "entry_point"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["main", "sub", "utility"]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 50,
+            "maxLength": 500
+          },
+          "entry_point": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_/\\.-]+\\.md$"
+          },
+          "phase": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "input_schema": {
+            "type": "string",
+            "pattern": "^assets/schemas/.*\\.json$"
+          },
+          "output_schema": {
+            "type": "string",
+            "pattern": "^assets/schemas/.*\\.json$"
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z_]*$"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeout": {
+            "type": "number",
+            "minimum": 1000,
+            "maximum": 300000
+          },
+          "retry_max": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "properties": {
+        "universal": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^U[1-9]$"
+          }
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^G[1-9]$"
+          }
+        }
+      }
+    }
+  }
+}

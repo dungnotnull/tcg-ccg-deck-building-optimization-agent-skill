@@ -1,0 +1,11 @@
+# Core engine (pure Python, no hard dependency required to run analyze/build)
+# Optional dependencies for the knowledge crawl pipeline:
+requests>=2.31.0
+feedparser>=6.0.10
+python-dateutil>=2.8.2
+
+# Optional: advanced crawler backend (used by the crawl pipeline when available)
+crawl4ai>=0.3.0
+
+# Optional: test runner
+pytest>=7.0

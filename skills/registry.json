@@ -1,0 +1,164 @@
+{
+  "$schema": "../assets/schemas/registration.json",
+  "version": "1.1.0",
+  "skills": [
+    {
+      "name": "tcg-ccg-deck-building-optimization",
+      "type": "main",
+      "version": "1.1.0",
+      "description": "TCG/CCG Deck Building Optimization - Professional-grade harness for Trading-Card Game Deck Building & Metagame Analysis. Use this whenever the user asks about deck building, card evaluation, mana curve optimization, metagame matchup analysis, mulligan decisions, sideboarding strategies, or any TCG/CCG deck optimization task.",
+      "entry_point": "SKILL.md",
+      "phases": 6,
+      "sub_skills": [
+        "sub-gather-requirements",
+        "sub-evidence-collector",
+        "sub-core-analysis",
+        "sub-knowledge-updater",
+        "sub-advisor"
+      ],
+      "timeout": 300000,
+      "retry_max": 2
+    },
+    {
+      "name": "sub-gather-requirements",
+      "type": "sub",
+      "version": "1.0.0",
+      "description": "Clarify the object of analysis, constraints, timeframe, available inputs, target audience, and language before any data fetching. Acts as intake specialist for the harness.",
+      "entry_point": "sub-gather-requirements.md",
+      "phase": 1,
+      "input_schema": "assets/schemas/requirements-input.json",
+      "output_schema": "assets/schemas/requirements-output.json",
+      "gates": ["requirements_confirmed"],
+      "dependencies": [],
+      "tools": ["conversation"],
+      "timeout": 30000,
+      "retry_max": 2
+    },
+    {
+      "name": "sub-evidence-collector",
+      "type": "sub",
+      "version": "1.0.0",
+      "description": "Fetch authoritative real-time and reference data: card pool, format/ban docs, meta trackers, tournament decklists, and recent developments. Acts as data librarian for the harness.",
+      "entry_point": "sub-evidence-collector.md",
+      "phase": 2,
+      "input_schema": "assets/schemas/evidence-input.json",
+      "output_schema": "assets/schemas/evidence-output.json",
+      "gates": ["data_retrieved", "authoritative_source"],
+      "dependencies": ["sub-gather-requirements"],
+      "tools": ["web_search", "web_fetch", "read"],
+      "timeout": 60000,
+      "retry_max": 3
+    },
+    {
+      "name": "sub-core-analysis",
+      "type": "sub",
+      "version": "1.0.0",
+      "description": "Analyze and propose optimal decks for TCG/CCG games using authoritative methods: archetype classification, mana curve analysis, hypergeometric consistency, card evaluation (vanilla/synergy), matchup modeling, sideboard recommendations, and mulligan decisions. All numerics delegated to tcg_deck_optimizer engine.",
+      "entry_point": "sub-core-analysis.md",
+      "phase": 3,
+      "input_schema": "assets/schemas/analysis-input.json",
+      "output_schema": "assets/schemas/analysis-output.json",
+      "gates": ["curve_computed", "consistency_computed", "matchups_mapped", "card_eval_explicit"],
+      "dependencies": ["sub-evidence-collector"],
+      "tools": ["tcg_deck_optimizer"],
+      "timeout": 120000,
+      "retry_max": 2
+    },
+    {
+      "name": "sub-knowledge-updater",
+      "type": "sub",
+      "version": "1.0.0",
+      "description": "Query SECOND-KNOWLEDGE-BRAIN.md for authoritative academic and professional evidence; surface citations with tier labels and flag gaps for the crawl pipeline. Acts as research librarian for the harness.",
+      "entry_point": "sub-knowledge-updater.md",
+      "phase": 4,
+      "input_schema": "assets/schemas/knowledge-input.json",
+      "output_schema": "assets/schemas/knowledge-output.json",
+      "gates": ["academic_source", "coverage_provided"],
+      "dependencies": ["sub-core-analysis"],
+      "tools": ["knowledge_base", "web_search"],
+      "timeout": 30000,
+      "retry_max": 2
+    },
+    {
+      "name": "sub-advisor",
+      "type": "sub",
+      "version": "1.0.0",
+      "description": "Synthesize all prior analysis into a risk-disclosed conclusion with a full evidence chain and recommended actions. Acts as senior advisor producing the final report with verdict classification, scenarios, key risks, and remediation.",
+      "entry_point": "sub-advisor.md",
+      "phase": 5,
+      "input_schema": "assets/schemas/advisor-input.json",
+      "output_schema": "assets/schemas/advisor-output.json",
+      "gates": ["verdict_classified", "disclosure_present"],
+      "dependencies": ["sub-knowledge-updater"],
+      "tools": ["report_renderer", "knowledge_base"],
+      "timeout": 30000,
+      "retry_max": 2
+    }
+  ],
+  "quality_gates": {
+    "universal": [
+      {
+        "id": "U1",
+        "name": "source_coverage",
+        "description": "At least 3 sources cited, at least 1 academic/authoritative",
+        "auto_fix": "fetch_from_knowledge_base"
+      },
+      {
+        "id": "U2",
+        "name": "disclosure_placement",
+        "description": "Disclosure/limitations before recommendation",
+        "auto_fix": "prepend_standard_disclosure"
+      },
+      {
+        "id": "U3",
+        "name": "evidence_hierarchy",
+        "description": "Evidence hierarchy stated per source (Tier 1-4)",
+        "auto_fix": "annotate_source_tiers"
+      },
+      {
+        "id": "U4",
+        "name": "language_consistency",
+        "description": "Language matches user preference",
+        "auto_fix": "translate_output"
+      },
+      {
+        "id": "U5",
+        "name": "template_completeness",
+        "description": "Output uses declared template (all sections)",
+        "auto_fix": "reformat_to_template"
+      },
+      {
+        "id": "U6",
+        "name": "claim_traceability",
+        "description": "Every claim traceable to >=1 source or flagged",
+        "auto_fix": "mark_unsupported_claims"
+      }
+    ],
+    "domain": [
+      {
+        "id": "G1",
+        "name": "curve_consistency",
+        "description": "Mana curve & draw consistency computed (hypergeometric)",
+        "auto_fix": "run_mana_curve_analysis"
+      },
+      {
+        "id": "G2",
+        "name": "matchup_analysis",
+        "description": "Matchups mapped across the meta",
+        "auto_fix": "run_matchup_analysis"
+      },
+      {
+        "id": "G3",
+        "name": "card_evaluation",
+        "description": "Card evaluation explicit (vanilla test/synergy)",
+        "auto_fix": "run_card_evaluation"
+      },
+      {
+        "id": "G4",
+        "name": "sideboard_tech",
+        "description": "Sideboard/tech vs meta present",
+        "auto_fix": "recommend_sideboard"
+      }
+    ]
+  }
+}
